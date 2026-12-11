@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dipto | Data Analytics Portfolio</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --badge-bg: #0284c733;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    header {
+      text-align: center;
+      padding: 2.5rem 1rem 2.75rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+    header h1 { font-size: 2.4rem; margin-bottom: 0.5rem; }
+    header p { color: var(--muted); max-width: 640px; margin: 0 auto 1.25rem; }
+    .links a {
+      color: var(--accent);
+      text-decoration: none;
+      margin: 0 0.75rem;
+      font-weight: 500;
+    }
+    .links a:hover { text-decoration: underline; }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 2.25rem;
+    }
+    .filter-btn {
+      background: var(--card-bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.75rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .card-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: #0b1120;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-body {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .card-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .badge-new {
+      background: #10b98133;
+      color: #34d399;
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .card h2 { font-size: 1.25rem; margin-bottom: 0.6rem; color: #fff; }
+    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.1rem; flex-grow: 1; }
+    .topics { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+    .topic {
+      background: var(--badge-bg);
+      color: var(--accent);
+      font-size: 0.78rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+    .actions { display: flex; gap: 0.75rem; }
+    .btn {
+      flex: 1;
+      text-align: center;
+      padding: 0.55rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); color: #0f172a; }
+    .btn-secondary { border: 1px solid var(--border); color: var(--text); }
+    #status { text-align: center; color: var(--muted); padding: 2rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Data Analytics Portfolio</h1>
+      <p>End-to-end projects in SQL, Excel, Tableau, and Power BI—automatically synced with my latest GitHub repositories.</p>
+      <div class="links">
+        <a href="https://github.com/diptobuilds" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </header>
+
+    <div class="filters" role="group" aria-label="Filter projects by tool">
+      <button class="filter-btn active" data-filter="all">All Projects</button>
+      <button class="filter-btn" data-filter="sql">SQL</button>
+      <button class="filter-btn" data-filter="excel">Excel</button>
+      <button class="filter-btn" data-filter="tableau">Tableau</button>
+      <button class="filter-btn" data-filter="power-bi">Power BI</button>
+    </div>
+
+    <div id="status">Loading latest projects from GitHub...</div>
+    <main id="projects-grid" class="grid"></main>
+  </div>
+
+  <script>
+    const USERNAME = "diptobuilds";
+    const EXCLUDE_REPOS = ["diptobuilds.github.io", "diptobuilds"];
+
+    let allProjects = [];
+    let activeFilter = "all";
+
+    function formatTitle(repoName) {
+      return repoName
+        .replace(/[-_]/g, " ")
+        .replace(/\b\w/g, (char) => char.toUpperCase());
+    }
+
+    function renderProjects() {
+      const gridEl = document.getElementById("projects-grid");
+      const statusEl = document.getElementById("status");
+      gridEl.innerHTML = "";
+
+      const filtered = activeFilter === "all"
+        ? allProjects
+        : allProjects.filter((repo) => {
+            const topics = (repo.topics || []).map((t) => t.toLowerCase());
+            const nameMatch = repo.name.toLowerCase().includes(activeFilter.replace("-", ""));
+            return topics.includes(activeFilter) || nameMatch;
+          });
+
+      if (filtered.length === 0) {
+        statusEl.style.display = "block";
+        statusEl.textContent = `No projects tagged with "${activeFilter}" yet.`;
+        return;
+      }
+
+      statusEl.style.display = "none";
+
+      filtered.forEach((repo) => {
+        const isLatest = allProjects.length > 0 && repo.id === allProjects[0].id;
+        const date = new Date(repo.created_at).toLocaleDateString("en-US", {
+          month: "short",
+          year: "numeric",
+        });
+
+        const previewUrl = `https://raw.githubusercontent.com/${USERNAME}/${repo.name}/${repo.default_branch}/preview.png`;
+        const fallbackImg = `https://placehold.co/600x340/0b1120/38bdf8?text=${encodeURIComponent(formatTitle(repo.name))}`;
+
+        const topicsHtml = (repo.topics || [])
+          .map((t) => `<span class="topic">${t}</span>`)
+          .join("");
+
+        const liveBtn = repo.homepage
+          ? `<a class="btn btn-secondary" href="${repo.homepage}" target="_blank" rel="noopener noreferrer">Live Demo</a>`
+          : "";
+
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <img class="card-img" src="${previewUrl}" alt="${formatTitle(repo.name)}" onerror="this.onerror=null;this.src='${fallbackImg}';" />
+          <div class="card-body">
+            <div class="card-meta">
+              <span>Added ${date}</span>
+              ${isLatest ? '<span class="badge-new">Latest Project</span>' : ""}
+            </div>
+            <h2>${formatTitle(repo.name)}</h2>
+            <p>${repo.description || "Data analysis project exploring datasets, metrics, and actionable business insights."}</p>
+            <div class="topics">${topicsHtml}</div>
+            <div class="actions">
+              <a class="btn btn-primary" href="${repo.html_url}" target="_blank" rel="noopener noreferrer">View Repo</a>
+              ${liveBtn}
+            </div>
+          </div>
+        `;
+        gridEl.appendChild(card);
+      });
+    }
+
+    async function loadProjects() {
+      const statusEl = document.getElementById("status");
+      try {
+        const res = await fetch(`https://api.github.com/users/${USERNAME}/repos?sort=created&direction=desc&per_page=100`);
+        if (!res.ok) throw new Error("Failed to fetch repositories");
+        const repos = await res.json();
+
+        allProjects = repos.filter(
+          (repo) => !repo.fork && !EXCLUDE_REPOS.includes(repo.name.toLowerCase())
+        );
+
+        if (allProjects.length === 0) {
+          statusEl.textContent = "No public projects found yet.";
+          return;
+        }
+
+        renderProjects();
+      } catch (err) {
+        statusEl.textContent = "Could not load repositories right now. Please try again later.";
+      }
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderProjects();
+      });
+    });
+
+    loadProjects();
+  </script>
+</body>
+</html>
