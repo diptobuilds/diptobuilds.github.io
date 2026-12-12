@@ -77,13 +77,52 @@
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
     .card:hover { transform: translateY(-4px); border-color: var(--accent); }
-    .card-img {
+
+    /* Carousel / Hover Slider Styles */
+    .carousel {
+      position: relative;
       width: 100%;
-      height: 180px;
-      object-fit: cover;
+      height: 190px;
       background: #0b1120;
       border-bottom: 1px solid var(--border);
+      overflow: hidden;
     }
+    .carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .carousel-slide {
+      min-width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .carousel-dots {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 5px;
+      background: rgba(15, 23, 42, 0.7);
+      padding: 4px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .carousel-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .carousel-dot.active {
+      background: var(--accent);
+      transform: scale(1.25);
+    }
+
     .card-body {
       padding: 1.4rem;
       display: flex;
@@ -157,6 +196,7 @@
   <script>
     const USERNAME = "diptobuilds";
     const EXCLUDE_REPOS = ["diptobuilds.github.io", "diptobuilds"];
+    const MAX_PREVIEWS = 5; // Checks preview1.png through preview5.png
 
     let allProjects = [];
     let activeFilter = "all";
@@ -167,7 +207,69 @@
         .replace(/\b\w/g, (char) => char.toUpperCase());
     }
 
-    function renderProjects() {
+    // Checks which preview images exist in the repository
+    function checkImageExists(url) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(url);
+        img.onerror = () => resolve(null);
+        img.src = url;
+      });
+    }
+
+   async function getRepoImages(repo) {
+      const base = `https://raw.githubusercontent.com/${USERNAME}/${repo.name}/${repo.default_branch}`;
+      const folder = "previews"; // <-- Name of the folder inside each project repo
+      const candidates = [];
+
+      // Check previews/preview1.png ... previews/preview5.png
+      for (let i = 1; i <= MAX_PREVIEWS; i++) {
+        candidates.push(`${base}/${folder}/preview${i}.png`);
+      }
+      // Fallback: check root preview.png if no folder images exist
+      candidates.push(`${base}/preview.png`);
+
+      const results = await Promise.all(candidates.map(checkImageExists));
+      const validImages = results.filter(Boolean);
+
+      if (validImages.length > 0) {
+        return validImages;
+      }
+      return [`https://placehold.co/600x340/0b1120/38bdf8?text=${encodeURIComponent(formatTitle(repo.name))}`];
+    }
+    
+    function setupHoverCarousel(carouselEl, slideCount) {
+      if (slideCount <= 1) return;
+
+      const track = carouselEl.querySelector(".carousel-track");
+      const dots = carouselEl.querySelectorAll(".carousel-dot");
+      let currentIndex = 0;
+      let timer = null;
+
+      function goToSlide(index) {
+        currentIndex = index;
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        dots.forEach((dot, i) => {
+          dot.classList.toggle("active", i === currentIndex);
+        });
+      }
+
+      carouselEl.addEventListener("mouseenter", () => {
+        // Advance immediately on hover so user gets instant feedback, then keep cycling
+        goToSlide((currentIndex + 1) % slideCount);
+        timer = setInterval(() => {
+          goToSlide((currentIndex + 1) % slideCount);
+        }, 1400);
+      });
+
+      carouselEl.addEventListener("mouseleave", () => {
+        clearInterval(timer);
+        timer = null;
+        goToSlide(0);
+      });
+    }
+
+    async function renderProjects() {
       const gridEl = document.getElementById("projects-grid");
       const statusEl = document.getElementById("status");
       gridEl.innerHTML = "";
@@ -188,15 +290,24 @@
 
       statusEl.style.display = "none";
 
-      filtered.forEach((repo) => {
+      for (const repo of filtered) {
         const isLatest = allProjects.length > 0 && repo.id === allProjects[0].id;
         const date = new Date(repo.created_at).toLocaleDateString("en-US", {
           month: "short",
           year: "numeric",
         });
 
-        const previewUrl = `https://raw.githubusercontent.com/${USERNAME}/${repo.name}/${repo.default_branch}/preview.png`;
-        const fallbackImg = `https://placehold.co/600x340/0b1120/38bdf8?text=${encodeURIComponent(formatTitle(repo.name))}`;
+        const images = repo._cachedImages || (repo._cachedImages = await getRepoImages(repo));
+
+        const slidesHtml = images
+          .map((src, idx) => `<img class="carousel-slide" src="${src}" alt="${formatTitle(repo.name)} preview ${idx + 1}" />`)
+          .join("");
+
+        const dotsHtml = images.length > 1
+          ? `<div class="carousel-dots">${images
+              .map((_, idx) => `<span class="carousel-dot ${idx === 0 ? "active" : ""}"></span>`)
+              .join("")}</div>`
+          : "";
 
         const topicsHtml = (repo.topics || [])
           .map((t) => `<span class="topic">${t}</span>`)
@@ -209,7 +320,10 @@
         const card = document.createElement("article");
         card.className = "card";
         card.innerHTML = `
-          <img class="card-img" src="${previewUrl}" alt="${formatTitle(repo.name)}" onerror="this.onerror=null;this.src='${fallbackImg}';" />
+          <div class="carousel">
+            <div class="carousel-track">${slidesHtml}</div>
+            ${dotsHtml}
+          </div>
           <div class="card-body">
             <div class="card-meta">
               <span>Added ${date}</span>
@@ -224,8 +338,10 @@
             </div>
           </div>
         `;
+
         gridEl.appendChild(card);
-      });
+        setupHoverCarousel(card.querySelector(".carousel"), images.length);
+      }
     }
 
     async function loadProjects() {
