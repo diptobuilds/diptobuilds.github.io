@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dipta Sarker's portfolio — data analytics and other projects.">
+  <meta name="theme-color" content="#101827">
+  <title>Dipta Sarker | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Dipta Sarker home">DS<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#analytics">Analytics</a>
+      <a href="#latest">Latest</a>
+      <a href="#other">Other work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">☼</button>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> PORTFOLIO · OPEN TO OPPORTUNITIES</p>
+        <h1>Hi, I'm <span>Dipta Sarker.</span></h1>
+        <p class="hero-lead">I’m building practical skills at the intersection of data, technology and problem-solving.</p>
+        <p class="hero-note">This is where I share projects, document what I learn and make my work easy to explore.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#analytics">Explore my work <span>↘</span></a>
+          <a class="button secondary" href="https://github.com/diptobuilds" target="_blank" rel="noreferrer">GitHub profile ↗</a>
+        </div>
+      </div>
+      <div class="profile-panel">
+        <div class="profile-orbit"></div>
+        <img id="profile-avatar" class="avatar" src="https://github.com/diptobuilds.png" alt="GitHub profile picture of Dipta Sarker">
+        <p class="profile-name">Dipta Sarker</p>
+        <p class="profile-handle">@diptobuilds</p>
+        <div class="profile-links">
+          <a href="https://github.com/diptobuilds" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="mailto:diptoprofessional25@gmail.com">Email ↗</a>
+        </div>
+      </div>
+      <div class="hero-decoration" aria-hidden="true">DATA<br>· IDEAS<br>· IMPACT</div>
+    </section>
+
+    <section class="section-wrap about-section" id="about">
+      <div class="section-heading">
+        <p class="eyebrow">01 / ABOUT</p>
+        <h2>A little about <span>me.</span></h2>
+      </div>
+      <div class="about-content">
+        <p class="about-intro">I’m an Electrical and Electronic Engineering graduate interested in using technology and analytical thinking to solve practical problems.</p>
+        <p class="muted">I’m developing my portfolio one project at a time. This website will grow as I explore data analytics and other areas of technology.</p>
+        <div class="skill-chips"><span>SQL</span><span>Data cleaning</span><span>Problem-solving</span><span>Continuous learning</span></div>
+      </div>
+    </section>
+
+    <section class="section-wrap projects-section" id="analytics">
+      <div class="section-heading heading-row">
+        <div><p class="eyebrow">02 / SELECTED WORK</p><h2>Data analytics <span>projects.</span></h2></div>
+        <span class="section-aside">PROJECTS & CASE STUDIES</span>
+      </div>
+      <div id="analytics-projects" class="project-grid">
+        <article class="project-card placeholder-card"><p class="card-index">PROJECT 01</p><h3>Your first analytics project</h3><p>Add a project to <code>projects.json</code> when its repository is ready.</p></article>
+      </div>
+    </section>
+
+    <section class="section-wrap latest-section" id="latest">
+      <div class="section-heading heading-row">
+        <div><p class="eyebrow">03 / FROM GITHUB</p><h2>Latest <span>project.</span></h2></div>
+        <span class="live-label"><span class="status-dot"></span> AUTO-UPDATED</span>
+      </div>
+      <div id="latest-project" class="latest-card">
+        <div><p class="card-index">LATEST REPOSITORY UPDATE</p><h3>Loading your latest public project…</h3><p class="muted">Project information is read from a small file hosted with this website.</p></div>
+      </div>
+      <p class="micro-note">Updated automatically by GitHub Actions. Website visitors do not make GitHub API requests.</p>
+    </section>
+
+    <section class="section-wrap other-section" id="other">
+      <div class="section-heading heading-row">
+        <div><p class="eyebrow">04 / BEYOND ANALYTICS</p><h2>Other <span>projects.</span></h2></div>
+        <span class="section-aside">ROOM TO EXPLORE</span>
+      </div>
+      <div id="other-projects" class="project-grid">
+        <article class="project-card placeholder-card"><p class="card-index">MORE TO COME</p><h3>More work, over time.</h3><p>Programming, engineering, business or any other work can live here.</p></article>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="section-wrap contact-inner">
+        <div><p class="eyebrow">05 / GET IN TOUCH</p><h2>Have a project<br>or opportunity in mind?</h2><p class="muted">Feel free to get in touch.</p></div>
+        <div class="contact-links">
+          <a class="email-link" href="mailto:diptoprofessional25@gmail.com">diptoprofessional25@gmail.com ↗</a>
+          <a href="https://github.com/diptobuilds" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a id="linkedin-link" href="#" hidden>LinkedIn ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>© <span id="year"></span> Dipta Sarker</span><span>Built with HTML, CSS & JavaScript · Hosted on GitHub Pages</span><a href="#home">Back to top ↑</a></footer>
+</body>
+</html>
