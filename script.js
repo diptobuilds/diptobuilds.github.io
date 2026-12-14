@@ -40,13 +40,17 @@ function renderProjectList(selector, projects, emptyText) {
     container.innerHTML = `<p class="empty-message">${emptyText}</p>`;
     return;
   }
+
   container.innerHTML = projects.map((project, index) => `
     <article class="project-card">
       <p class="card-index">PROJECT ${(index + 1).toString().padStart(2, "0")}</p>
       <h3>${escapeHTML(project.name)}</h3>
       <p>${escapeHTML(project.description || "A project by Dipta Sarker.")}</p>
       <div class="tags">${(project.tags || []).map(tag => `<span>${escapeHTML(tag)}</span>`).join("")}</div>
-      <a class="card-link" href="${safeURL(project.url)}" target="_blank" rel="noreferrer">View project on GitHub ↗</a>
+      <div class="project-links">
+        <a class="card-link" href="${safeURL(project.url)}" target="_blank" rel="noreferrer">View GitHub repository ↗</a>
+        ${project.live_url ? `<a class="card-link live-project-link" href="${safeURL(project.live_url)}" target="_blank" rel="noreferrer">${escapeHTML(project.live_label || "View live project")} ↗</a>` : ""}
+      </div>
     </article>`).join("");
 }
 
@@ -64,8 +68,12 @@ function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 }
 function safeURL(value) {
-  try { const url = new URL(value); return url.protocol === "https:" ? url.href : "https://github.com/diptobuilds"; }
-  catch { return "https://github.com/diptobuilds"; }
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" ? url.href : "https://github.com/diptobuilds";
+  } catch {
+    return "https://github.com/diptobuilds";
+  }
 }
 
 loadProjects();

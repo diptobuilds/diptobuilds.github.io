@@ -1,4 +1,51 @@
 {
-  "analytics": [],
+  "analytics": [
+    {
+      "name": "Customer Orders Data Cleaning with SQL",
+      "description": "A practical MySQL 8.0 workflow using a deliberately messy customer-orders dataset. Preserves source columns, standardizes inconsistent values and formats, investigates duplicates, and documents unresolved data-quality issues.",
+      "url": "https://github.com/diptobuilds/customer-orders-sql-data-cleaning",
+      "tags": [
+        "SQL",
+        "MySQL 8.0",
+        "Data Cleaning",
+        "Data Quality"
+      ]
+    },
+    {
+      "name": "Supply Chain & Inventory Optimization Model",
+      "description": "An Excel inventory model for 40 SKUs, combining ABC/Pareto classification, safety stock, reorder points and economic order quantity with an interactive executive dashboard and slicers.",
+      "url": "https://github.com/diptobuilds/excel-supply-chain-analytics",
+      "tags": [
+        "Excel",
+        "Supply Chain",
+        "ABC Analysis",
+        "Inventory Optimization"
+      ]
+    },
+    {
+      "name": "Executive Sales & Profitability Dashboard",
+      "description": "An interactive Tableau dashboard exploring $2.33M in retail revenue and $292K in profit, with monthly category trends, regional profitability and top-performing products.",
+      "url": "https://github.com/diptobuilds/retail-sales-tableau-dashboard",
+      "live_url": "https://public.tableau.com/app/profile/dipta.sarker/viz/retail-sales-tableau-dashboard/ExecutiveSalesProfitabilityOverview",
+      "live_label": "Explore interactive Tableau dashboard",
+      "tags": [
+        "Tableau",
+        "Data Visualization",
+        "Sales Analytics",
+        "Profitability"
+      ]
+    },
+    {
+      "name": "Supply Chain & Delivery Performance Dashboard",
+      "description": "A two-page Power BI report analyzing 180,000+ orders. Includes a Star Schema, a dedicated date dimension, custom DAX KPIs and analysis of revenue, profit margins and delivery bottlenecks.",
+      "url": "https://github.com/diptobuilds/Supply-Chain-PowerBI-Dashboard",
+      "tags": [
+        "Power BI",
+        "DAX",
+        "Star Schema",
+        "Logistics Analytics"
+      ]
+    }
+  ],
   "other": []
 }
